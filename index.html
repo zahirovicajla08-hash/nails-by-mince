@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nails.by.mince — Zakazivanje termina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --surface: #ffffff;
+      --primary: #c48b84;
+      --primary-dark: #a66c65;
+      --primary-soft: #f5e6e4;
+      --text: #2f2625;
+      --muted: #7e6f6d;
+      --border: #eadcd9;
+      --success: #5a8f6f;
+      --danger: #c95d5d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 24px rgba(166, 108, 101, 0.06);
+    }
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .service-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #fff;
+    }
+    .service-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .service-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .service-name {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .service-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Dates & Times */
+    .dates-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .date-pill {
+      min-width: 78px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .date-pill.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .date-pill.has-slots {
+      border-color: var(--primary);
+    }
+    .date-pill small {
+      display: block;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+    .date-pill strong {
+      font-size: 15px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+    }
+    .slot-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .slot-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .slot-btn.admin-open {
+      background: #eaf5ee;
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .slot-btn.booked {
+      background: #f3ecea;
+      color: #b4a5a2;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .inspo-preview {
+      margin-top: 10px;
+      max-width: 180px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Booking list in Admin */
+    .booking-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fffdfb;
+    }
+    .booking-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .badge-warn {
+      background: #fff3db;
+      color: #a66c00;
+    }
+    .inspo-thumb {
+      max-width: 140px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .duration-editor {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .duration-editor select {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    /* Toast / Modal */
+    .alert-box {
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .alert-success {
+      background: #eaf5ee;
+      color: #2f5e42;
+      border: 1px solid #b8ddc5;
+    }
+    .hidden { display: none !important; }
+    .empty-msg {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 16px 0;
+      text-align: center;
+    }
+    .notify-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 38, 37, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .notify-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      max-width: 440px;
+      width: 100%;
+    }
+    .notify-box textarea {
+      margin: 12px 0;
+      min-height: 110px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>nails.by.mince</h1>
+      <span>Manikir • Pedikir • Lash Lift • Brow Lift</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tabClient" onclick="switchView('client')">Zakazivanje</button>
+      <button class="tab-btn" id="tabAdmin" onclick="switchView('admin')">Admin panel</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div id="globalAlert" class="alert-box alert-success"></div>
+
+  <!-- KLIJENT PRIKAZ -->
+  <section id="clientView">
+    <div class="card">
+      <h2>1. Odaberi uslugu</h2>
+      <p class="subtitle">Klikni na tretman koji želiš zakazati.</p>
+      <div class="services-grid" id="servicesList"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Odaberi slobodan termin</h2>
+      <p class="subtitle">Prikazani su samo slobodni datumi i satnice koje je otvorila majstorica.</p>
+      <div class="dates-row" id="clientDates"></div>
+      <div id="clientSlots" class="slots-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Tvoji podaci i inspiracija</h2>
+      <p class="subtitle">Upiši kontakt da te majstorica može pronaći i po potrebi poslati sliku noktiju koje želiš.</p>
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Ime i prezime *</label>
+            <input type="text" id="clientName" placeholder="npr. Ana Kovačević" required />
+          </div>
+          <div class="form-group">
+            <label>Instagram username ili broj telefona *</label>
+            <input type="text" id="clientContact" placeholder="npr. @ana.k ili 061 234 567" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Slika inspiracije (opcionalno — preporučeno za nokte)</label>
+          <input type="file" id="inspoFile" accept="image/*" onchange="previewInspo(event)" />
+          <img id="inspoPreview" class="inspo-preview" alt="Pregled inspiracije" />
+        </div>
+
+        <div class="form-group">
+          <label>Napomena (dužina, dizajn, da li treba skidanje...)</label>
+          <textarea id="clientNote" rows="2" placeholder="npr. French, baby boomer, cirkoni, skidanje starog gela..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Potvrdi termin</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN LOGIN -->
+  <section id="adminLogin" class="hidden">
+    <div class="card" style="max-width: 400px; margin: 40px auto; text-align: center;">
+      <h2>Admin pristup</h2>
+      <p class="subtitle">Unesi PIN kod za upravljanje terminima.<br><small>(Početni PIN je: <strong>1234</strong>)</small></p>
+      <div class="form-group">
+        <input type="password" id="pinInput" placeholder="••••" style="text-align:center; font-size:20px; letter-spacing:6px;" />
+      </div>
+      <button class="btn-primary" onclick="loginAdmin()">Otključaj</button>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section id="adminView" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2>Otvori slobodne termine</h2>
+          <p class="subtitle" style="margin-bottom:0;">Klikni na datum pa isklikći sate kada si slobodna. Zeleno = otvoreno za zakazivanje.</p>
+        </div>
+        <button class="btn-small btn-outline" onclick="logoutAdmin()">Odjavi se</button>
+      </div>
+      <div class="dates-row" id="adminDates" style="margin-top:16px;"></div>
+      <div class="slots-grid" id="adminSlots"></div>
+    </div>
+
+    <div class="card">
+      <h2>Zakazani termini</h2>
+      <p class="subtitle">Ovdje vidiš ko je zakazan, inspiraciju za nokte, a možeš i promijeniti trajanje termina te odmah obavijestiti klijenticu.</p>
+      <div id="adminBookingsList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL ZA OBAVIJEST KLIJENTA -->
+<div id="notifyModal" class="notify-modal hidden">
+  <div class="notify-box">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:24px;">Obavijesti klijenticu</h3>
+    <p style="font-size:13px; color:var(--muted); margin-top:4px;">Poruka je spremna. Kopiraj je za Instagram DM ili pošalji direktno na broj:</p>
+    <textarea id="notifyMessage" readonly></textarea>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn-small btn-success" onclick="copyNotifyMsg()">Kopiraj poruku</button>
+      <a id="waLink" href="#" target="_blank" class="btn-small btn-outline" style="text-decoration:none;">Pošalji na WhatsApp</a>
+      <button class="btn-small btn-danger" style="margin-left:auto;" onclick="closeNotifyModal()">Zatvori</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PIN = "1234"; // Ovdje možeš promijeniti PIN kod
+
+  const SERVICES = [
+    { id: 'manikir', name: 'Manikir', durationMin: 120, label: '2 sata' },
+    { id: 'pedikir', name: 'Pedikir', durationMin: 60, label: '1 sat' },
+    { id: 'browlift', name: 'Brow lift', durationMin: 45, label: '45 min' },
+    { id: 'lashlift', name: 'Lash lift', durationMin: 85, label: '1h 25 min' }
+  ];
+
+  const ALL_HOURS = [
+    '08:00','09:00','10:00','11:00','12:00','13:00',
+    '14:00','15:00','16:00','17:00','18:00','19:00','20:00'
+  ];
+
+  const STORAGE_KEY = 'nails_by_mince_data_v1';
+
+  let state = loadState();
+  let selectedServiceId = 'manikir';
+  let selectedDate = getNextDays(14)[0].iso;
+  let selectedTime = null;
+  let adminSelectedDate = getNextDays(14)[0].iso;
+  let inspoBase64 = '';
+  let isAdminLoggedIn = false;
+
+  function loadState() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+
+    // Primjer početnih otvorenih termina da odmah možeš isprobati
+    const days = getNextDays(14);
+    const openSlots = {};
+    openSlots[days[0].iso] = ['10:00', '13:00', '16:00'];
+    openSlots[days[1].iso] = ['09:00', '11:30', '14:00', '17:00'];
+    return { openSlots, bookings: [] };
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function getNextDays(count) {
+    const days = [];
+    const dayNames = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'];
+    const now = new Date();
+    for (let i = 0; i < count; i++) {
+      const d = new Date(now);
+      d.setDate(now.getDate() + i);
+      const iso = d.toISOString().split('T')[0];
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      days.push({ iso, dayName: dayNames[d.getDay()], display: `${dd}.${mm}.` });
+    }
+    return days;
+  }
+
+  function formatDuration(mins) {
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h > 0 && m > 0) return `${h}h ${m}min`;
+    if (h > 0) return h === 1 ? '1 sat' : `${h} sata`;
+    return `${m} min`;
+  }
+
+  function showAlert(msg) {
+    const box = document.getElementById('globalAlert');
+    box.textContent = msg;
+    box.style.display = 'block';
+    setTimeout(() => { box.style.display = 'none'; }, 4500);
+  }
+
+  function switchView(view) {
+    document.getElementById('tabClient').classList.toggle('active', view === 'client');
+    document.getElementById('tabAdmin').classList.toggle('active', view === 'admin');
+    document.getElementById('clientView').classList.toggle('hidden', view !== 'client');
+
+    if (view === 'admin') {
+      if (isAdminLoggedIn) {
+        document.getElementById('adminLogin').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        renderAdmin();
+      } else {
+        document.getElementById('adminLogin').classList.remove('hidden');
+        document.getElementById('adminView').classList.add('hidden');
+      }
+    } else {
+      document.getElementById('adminLogin').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      renderClient();
+    }
+  }
+
+  function loginAdmin() {
+    const pin = document.getElementById('pinInput').value.trim();
+    if (pin === ADMIN_PIN) {
+      isAdminLoggedIn = true;
+      document.getElementById('pinInput').value = '';
+      switchView('admin');
+    } else {
+      alert('Pogrešan PIN kod!');
+    }
+  }
+
+  function logoutAdmin() {
+    isAdminLoggedIn = false;
+    switchView('client');
+  }
+
+  // CLIENT RENDER
+  function renderClient() {
+    const sList = document.getElementById('servicesList');
+    sList.innerHTML = SERVICES.map(s => `
+      <div class="service-card ${s.id === selectedServiceId ? 'selected' : ''}" onclick="selectService('${s.id}')">
+        <div class="service-name">${s.name}</div>
+        <div class="service-meta">Trajanje: ${s.label}</div>
+      </div>
+    `).join('');
+
+    const days = getNextDays(14);
+    const dRow = document.getElementById('clientDates');
+    dRow.innerHTML = days.map(d => {
+      const open = (state.openSlots[d.iso] || []).filter(t => !isBooked(d.iso, t));
+      return `
+        <div class="date-pill ${d.iso === selectedDate ? 'selected' : ''} ${open.length ? 'has-slots' : ''}" onclick="selectClientDate('${d.iso}')">
+          <small>${d.dayName}</small>
+          <strong>${d.display}</strong>
+        </div>
+      `;
+    }).join('');
+
+    const slotsEl = document.getElementById('clientSlots');
+    const available = (state.openSlots[selectedDate] || []).filter(t => !isBooked(selectedDate, t)).sort();
+    if (!available.length) {
+      slotsEl.innerHTML = `<div class="empty-msg" style="grid-column:1/-1;">Nema slobodnih termina za ovaj datum. Izaberi drugi dan.</div>`;
+    } else {
+      slotsEl.innerHTML = available.map(t => `
+        <button type="button" class="slot-btn ${t === selectedTime ? 'selected' : ''}" onclick="selectTime('${t}')">${t}</button>
+      `).join('');
+    }
+  }
+
+  function selectService(id) { selectedServiceId = id; renderClient(); }
+  function selectClientDate(iso) { selectedDate = iso; selectedTime = null; renderClient(); }
+  function selectTime(t) { selectedTime = t; renderClient(); }
+
+  function isBooked(date, time) {
+    return state.bookings.some(b => b.date === date && b.time === time);
+  }
+
+  function previewInspo(e) {
+    const file = e.target.files[0];
+    if (!file) { inspoBase64 = ''; return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      inspoBase64 = ev.target.result;
+      const img = document.getElementById('inspoPreview');
+      img.src = inspoBase64;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function submitBooking(e) {
+    e.preventDefault();
+    if (!selectedTime) {
+      alert('Molimo prvo odaberi slobodan termin (satnicu).');
+      return;
+    }
+    const service = SERVICES.find(s => s.id === selectedServiceId);
+    const name = document.getElementById('clientName').value.trim();
+    const contact = document.getElementById('clientContact').value.trim();
+    const note = document.getElementById('clientNote').value.trim();
+
+    state.bookings.push({
+      id: Date.now(),
+      date: selectedDate,
+      time: selectedTime,
+      serviceId: service.id,
+      serviceName: service.name,
+      durationMin: service.durationMin,
+      name,
+      contact,
+      note,
+      inspo: inspoBase64
+    });
+
+    saveState();
+    selectedTime = null;
+    inspoBase64 = '';
+    document.getElementById('bookingForm').reset();
+    document.getElementById('inspoPreview').style.display = 'none';
+    renderClient();
+    showAlert(`Hvala, ${name}! Tvoj termin za ${service.name} je uspješno zakazan.`);
+  }
+
+  // ADMIN RENDER
+  function renderAdmin() {
+    const days = getNextDays(14);
+    document.getElementById('adminDates').innerHTML = days.map(d => `
+      <div class="date-pill ${d.iso === adminSelectedDate ? 'selected' : ''}" onclick="selectAdminDate('${d.iso}')">
+        <small>${d.dayName}</small>
+        <strong>${d.display}</strong>
+      </div>
+    `).join('');
+
+    const openForDay = state.openSlots[adminSelectedDate] || [];
+    document.getElementById('adminSlots').innerHTML = ALL_HOURS.map(h => {
+      const booked = isBooked(adminSelectedDate, h);
+      const open = openForDay.includes(h);
+      const cls = booked ? 'booked' : (open ? 'admin-open' : '');
+      return `<button type="button" class="slot-btn ${cls}" ${booked ? 'disabled' : ''} onclick="toggleSlot('${h}')">${h}</button>`;
+    }).join('');
+
+    const listEl = document.getElementById('adminBookingsList');
+    if (!state.bookings.length) {
+      listEl.innerHTML = `<div class="empty-msg">Još nema zakazanih termina.</div>`;
+      return;
+    }
+
+    const sorted = [...state.bookings].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    listEl.innerHTML = sorted.map(b => `
+      <div class="booking-item">
+        <div class="booking-top">
+          <div>
+            <strong>${b.name}</strong> — <span style="color:var(--primary-dark); font-weight:600;">${b.contact}</span><br>
+            <span class="badge">${b.date} u ${b.time}</span>
+            <span class="badge badge-warn">${b.serviceName} • ${formatDuration(b.durationMin)}</span>
+          </div>
+          <button class="btn-small btn-danger" onclick="deleteBooking(${b.id})">Otkaži</button>
+        </div>
+        ${b.note ? `<p style="font-size:13px; margin-top:6px;"><strong>Napomena:</strong> ${b.note}</p>` : ''}
+        ${b.inspo ? `<img src="${b.inspo}" class="inspo-thumb" alt="Inspiracija" onclick="window.open('${b.inspo}','_blank')" />` : ''}
+        <div class="duration-editor">
+          <span style="font-size:12px; font-weight:600;">Promijeni trajanje:</span>
+          <select id="dur-${b.id}">
+            ${[45,60,85,105,120,150,180,210].map(m => `<option value="${m}" ${b.durationMin===m?'selected':''}>${formatDuration(m)}</option>`).join('')}
+          </select>
+          <button class="btn-small btn-success" onclick="updateDuration(${b.id})">Sačuvaj i obavijesti klijenta</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function selectAdminDate(iso) { adminSelectedDate = iso; renderAdmin(); }
+
+  function toggleSlot(hour) {
+    if (!state.openSlots[adminSelectedDate]) state.openSlots[adminSelectedDate] = [];
+    const arr = state.openSlots[adminSelectedDate];
+    const idx = arr.indexOf(hour);
+    if (idx >= 0) arr.splice(idx, 1);
+    else arr.push(hour);
+    saveState();
+    renderAdmin();
+  }
+
+  function deleteBooking(id) {
+    if (!confirm('Obrisati ovaj termin?')) return;
+    state.bookings = state.bookings.filter(b => b.id !== id);
+    saveState();
+    renderAdmin();
+  }
+
+  function updateDuration(id) {
+    const b = state.bookings.find(x => x.id === id);
+    if (!b) return;
+    const newMin = parseInt(document.getElementById(`dur-${id}`).value, 10);
+    b.durationMin = newMin;
+    saveState();
+    renderAdmin();
+
+    const msg = `Ćao ${b.name}! Samo kratka obavijest od nails.by.mince — zbog dizajna koji si poslala, tvoj termin ${b.date} u ${b.time} (${b.serviceName}) će trajati otprilike ${formatDuration(newMin)}. Vidimo se! 💕`;
+    document.getElementById('notifyMessage').value = msg;
+
+    const cleanPhone = b.contact.replace(/\D/g, '');
+    const wa = document.getElementById('waLink');
+    if (cleanPhone.length >= 8) {
+      wa.href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+      wa.style.display = 'inline-block';
+    } else {
+      wa.style.display = 'none';
+    }
+    document.getElementById('notifyModal').classList.remove('hidden');
+  }
+
+  function copyNotifyMsg() {
+    const ta = document.getElementById('notifyMessage');
+    ta.select();
+    navigator.clipboard.writeText(ta.value);
+    showAlert('Poruka kopirana! Možeš je odmah poslati klijentici.');
+  }
+
+  function closeNotifyModal() {
+    document.getElementById('notifyModal').classList.add('hidden');
+  }
+
+  // Init
+  renderClient();
+</script>
+</body>
+</html>
