@@ -45,10 +45,6 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
     .brand h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 28px;
@@ -61,10 +57,7 @@
       color: var(--muted);
     }
 
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-    }
+    .nav-tabs { display: flex; gap: 8px; }
     .tab-btn {
       padding: 8px 16px;
       border-radius: 999px;
@@ -108,10 +101,9 @@
       margin-bottom: 18px;
     }
 
-    /* Services */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
     }
     .service-card {
@@ -122,25 +114,12 @@
       transition: 0.2s;
       background: #fff;
     }
-    .service-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-    .service-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-    .service-name {
-      font-weight: 700;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-    .service-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .service-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .service-card.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .service-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .service-meta { font-size: 12px; color: var(--muted); }
+    .service-price { font-weight: 700; font-size: 14px; color: var(--primary-dark); margin-top: 4px; }
 
-    /* Dates & Times */
     .dates-row {
       display: flex;
       gap: 8px;
@@ -159,22 +138,10 @@
       transition: 0.2s;
       flex-shrink: 0;
     }
-    .date-pill.selected {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .date-pill.has-slots {
-      border-color: var(--primary);
-    }
-    .date-pill small {
-      display: block;
-      font-size: 11px;
-      opacity: 0.8;
-    }
-    .date-pill strong {
-      font-size: 15px;
-    }
+    .date-pill.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .date-pill.has-slots { border-color: var(--primary); }
+    .date-pill small { display: block; font-size: 11px; opacity: 0.8; }
+    .date-pill strong { font-size: 15px; }
 
     .slots-grid {
       display: grid;
@@ -191,20 +158,9 @@
       cursor: pointer;
       transition: 0.15s;
     }
-    .slot-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-    .slot-btn.selected {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .slot-btn.admin-open {
-      background: #eaf5ee;
-      border-color: var(--success);
-      color: var(--success);
-    }
+    .slot-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .slot-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .slot-btn.admin-open { background: #eaf5ee; border-color: var(--success); color: var(--success); }
     .slot-btn.booked {
       background: #f3ecea;
       color: #b4a5a2;
@@ -212,18 +168,13 @@
       cursor: not-allowed;
     }
 
-    /* Forms */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
-    @media (max-width: 600px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    .form-group {
-      margin-bottom: 14px;
-    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 14px; }
     label {
       display: block;
       font-size: 13px;
@@ -241,10 +192,7 @@
       background: #fff;
       color: var(--text);
     }
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
 
     .inspo-preview {
       margin-top: 10px;
@@ -266,9 +214,8 @@
       width: 100%;
       transition: 0.2s;
     }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-small {
       padding: 7px 12px;
       font-size: 12px;
@@ -279,13 +226,8 @@
     }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline {
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
 
-    /* Booking list in Admin */
     .booking-item {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -310,12 +252,9 @@
       background: var(--primary-soft);
       color: var(--primary-dark);
     }
-    .badge-warn {
-      background: #fff3db;
-      color: #a66c00;
-    }
+    .badge-warn { background: #fff3db; color: #a66c00; }
     .inspo-thumb {
-      max-width: 140px;
+      max-width: 150px;
       border-radius: 10px;
       border: 1px solid var(--border);
       margin-top: 8px;
@@ -330,13 +269,8 @@
       padding-top: 12px;
       border-top: 1px dashed var(--border);
     }
-    .duration-editor select {
-      width: auto;
-      padding: 7px 10px;
-      font-size: 13px;
-    }
+    .duration-editor select { width: auto; padding: 7px 10px; font-size: 13px; }
 
-    /* Toast / Modal */
     .alert-box {
       padding: 14px;
       border-radius: 12px;
@@ -348,6 +282,12 @@
       background: #eaf5ee;
       color: #2f5e42;
       border: 1px solid #b8ddc5;
+    }
+    .alert-error {
+      background: #fdecec;
+      color: #8b2626;
+      border: 1px solid #f5c2c2;
+      display: block;
     }
     .hidden { display: none !important; }
     .empty-msg {
@@ -373,11 +313,7 @@
       max-width: 440px;
       width: 100%;
     }
-    .notify-box textarea {
-      margin: 12px 0;
-      min-height: 110px;
-      font-size: 13px;
-    }
+    .notify-box textarea { margin: 12px 0; min-height: 110px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -386,7 +322,7 @@
   <div class="header-inner">
     <div class="brand">
       <h1>nails.by.mince</h1>
-      <span>Manikir • Pedikir • Lash Lift • Brow Lift</span>
+      <span>Gel lak • Nadogradnja • Pedikir • Brow lift • Lash lift</span>
     </div>
     <div class="nav-tabs">
       <button class="tab-btn active" id="tabClient" onclick="switchView('client')">Zakazivanje</button>
@@ -397,6 +333,9 @@
 
 <div class="container">
   <div id="globalAlert" class="alert-box alert-success"></div>
+  <div id="configWarning" class="alert-box alert-error hidden">
+    <strong>Firebase još nije povezan:</strong> U <code>index.html</code> zamijeni <code>firebaseConfig</code> podacima iz svog Firebase projekta da bi se termini sinhronizovali između svih telefona.
+  </div>
 
   <!-- KLIJENT PRIKAZ -->
   <section id="clientView">
@@ -415,16 +354,16 @@
 
     <div class="card">
       <h2>3. Tvoji podaci i inspiracija</h2>
-      <p class="subtitle">Upiši kontakt da te majstorica može pronaći i po potrebi poslati sliku noktiju koje želiš.</p>
+      <p class="subtitle">Upiši kontakt da te majstorica može pronaći i po potrebi ubaci sliku noktiju koje želiš.</p>
       <form id="bookingForm" onsubmit="submitBooking(event)">
         <div class="form-grid">
           <div class="form-group">
             <label>Ime i prezime *</label>
-            <input type="text" id="clientName" placeholder="npr. Ana Kovačević" required />
+            <input type="text" id="clientName" required />
           </div>
           <div class="form-group">
             <label>Instagram username ili broj telefona *</label>
-            <input type="text" id="clientContact" placeholder="npr. @ana.k ili 061 234 567" required />
+            <input type="text" id="clientContact" required />
           </div>
         </div>
 
@@ -436,10 +375,10 @@
 
         <div class="form-group">
           <label>Napomena (dužina, dizajn, da li treba skidanje...)</label>
-          <textarea id="clientNote" rows="2" placeholder="npr. French, baby boomer, cirkoni, skidanje starog gela..."></textarea>
+          <textarea id="clientNote" rows="2"></textarea>
         </div>
 
-        <button type="submit" class="btn-primary">Potvrdi termin</button>
+        <button type="submit" id="submitBtn" class="btn-primary">Potvrdi termin</button>
       </form>
     </div>
   </section>
@@ -448,9 +387,9 @@
   <section id="adminLogin" class="hidden">
     <div class="card" style="max-width: 400px; margin: 40px auto; text-align: center;">
       <h2>Admin pristup</h2>
-      <p class="subtitle">Unesi PIN kod za upravljanje terminima.<br><small>(Početni PIN je: <strong>1234</strong>)</small></p>
+      <p class="subtitle">Unesi šifru za upravljanje terminima.</p>
       <div class="form-group">
-        <input type="password" id="pinInput" placeholder="••••" style="text-align:center; font-size:20px; letter-spacing:6px;" />
+        <input type="password" id="pinInput" style="text-align:center; font-size:18px; letter-spacing:3px;" />
       </div>
       <button class="btn-primary" onclick="loginAdmin()">Otključaj</button>
     </div>
@@ -492,14 +431,39 @@
   </div>
 </div>
 
-<script>
-  const ADMIN_PIN = "1234"; // Ovdje možeš promijeniti PIN kod
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // 1) ZAMIJENI OVAJ OBJEKAT SA SVOJIM PODACIMA IZ FIREBASE CONSOLE
+  const firebaseConfig = {
+    apiKey:"AIzaSyASjjPe743KhM5j8qml02YRviRyDcXCFBg",
+    authDomain: "nails-by-mince.firebaseapp.com",
+    projectId: "nails-by-mince",
+    storageBucket: "nails-by-mince.firebasestorage.app",
+    messagingSenderId: "502142384641",
+    appId: "1:502142384641:web:a9bf530d9f5caa26d59e00"
+  };
+
+  const isConfigured = !firebaseConfig.apiKey.includes("ZAMIJENI");
+  if (!isConfigured) {
+    document.getElementById("configWarning").classList.remove("hidden");
+  }
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Jaka admin šifra
+  const ADMIN_PIN = "Mince#94k!2026";
 
   const SERVICES = [
-    { id: 'manikir', name: 'Manikir', durationMin: 120, label: '2 sata' },
-    { id: 'pedikir', name: 'Pedikir', durationMin: 60, label: '1 sat' },
-    { id: 'browlift', name: 'Brow lift', durationMin: 45, label: '45 min' },
-    { id: 'lashlift', name: 'Lash lift', durationMin: 85, label: '1h 25 min' }
+    { id: 'gellak', name: 'Gel lak', durationMin: 45, label: '45 min', price: '20 KM' },
+    { id: 'nadogradnja', name: 'Nadogradnja', durationMin: 90, label: '1h 30min', price: '25 KM' },
+    { id: 'pedikir', name: 'Pedikir', durationMin: 45, label: '45 min', price: '15 KM' },
+    { id: 'browlift', name: 'Brow lift', durationMin: 30, label: '30 min', price: '20 KM' },
+    { id: 'lashlift', name: 'Lash lift', durationMin: 30, label: '30 min', price: '20 KM' }
   ];
 
   const ALL_HOURS = [
@@ -507,31 +471,13 @@
     '14:00','15:00','16:00','17:00','18:00','19:00','20:00'
   ];
 
-  const STORAGE_KEY = 'nails_by_mince_data_v1';
-
-  let state = loadState();
-  let selectedServiceId = 'manikir';
+  let state = { openSlots: {}, bookings: [] };
+  let selectedServiceId = 'gellak';
   let selectedDate = getNextDays(14)[0].iso;
   let selectedTime = null;
   let adminSelectedDate = getNextDays(14)[0].iso;
   let inspoBase64 = '';
   let isAdminLoggedIn = false;
-
-  function loadState() {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-
-    // Primjer početnih otvorenih termina da odmah možeš isprobati
-    const days = getNextDays(14);
-    const openSlots = {};
-    openSlots[days[0].iso] = ['10:00', '13:00', '16:00'];
-    openSlots[days[1].iso] = ['09:00', '11:30', '14:00', '17:00'];
-    return { openSlots, bookings: [] };
-  }
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
 
   function getNextDays(count) {
     const days = [];
@@ -563,7 +509,24 @@
     setTimeout(() => { box.style.display = 'none'; }, 4500);
   }
 
-  function switchView(view) {
+  const slotsDocRef = doc(db, "salon", "openSlots");
+  onSnapshot(slotsDocRef, (snap) => {
+    state.openSlots = snap.exists() ? (snap.data().days || {}) : {};
+    renderAll();
+  }, (err) => console.error(err));
+
+  const bookingsColRef = collection(db, "salon", "data", "bookings");
+  onSnapshot(bookingsColRef, (snapshot) => {
+    state.bookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderAll();
+  }, (err) => console.error(err));
+
+  function renderAll() {
+    renderClient();
+    if (isAdminLoggedIn) renderAdmin();
+  }
+
+  window.switchView = function(view) {
     document.getElementById('tabClient').classList.toggle('active', view === 'client');
     document.getElementById('tabAdmin').classList.toggle('active', view === 'admin');
     document.getElementById('clientView').classList.toggle('hidden', view !== 'client');
@@ -582,31 +545,39 @@
       document.getElementById('adminView').classList.add('hidden');
       renderClient();
     }
-  }
+  };
 
-  function loginAdmin() {
-    const pin = document.getElementById('pinInput').value.trim();
+  window.loginAdmin = function() {
+    const pin = document.getElementById('pinInput').value;
     if (pin === ADMIN_PIN) {
       isAdminLoggedIn = true;
       document.getElementById('pinInput').value = '';
       switchView('admin');
     } else {
-      alert('Pogrešan PIN kod!');
+      alert('Pogrešna šifra!');
     }
-  }
+  };
 
-  function logoutAdmin() {
+  window.logoutAdmin = function() {
     isAdminLoggedIn = false;
     switchView('client');
+  };
+
+  window.selectService = function(id) { selectedServiceId = id; renderClient(); };
+  window.selectClientDate = function(iso) { selectedDate = iso; selectedTime = null; renderClient(); };
+  window.selectTime = function(t) { selectedTime = t; renderClient(); };
+
+  function isBooked(date, time) {
+    return state.bookings.some(b => b.date === date && b.time === time);
   }
 
-  // CLIENT RENDER
   function renderClient() {
     const sList = document.getElementById('servicesList');
     sList.innerHTML = SERVICES.map(s => `
       <div class="service-card ${s.id === selectedServiceId ? 'selected' : ''}" onclick="selectService('${s.id}')">
         <div class="service-name">${s.name}</div>
         <div class="service-meta">Trajanje: ${s.label}</div>
+        <div class="service-price">${s.price}</div>
       </div>
     `).join('');
 
@@ -633,61 +604,85 @@
     }
   }
 
-  function selectService(id) { selectedServiceId = id; renderClient(); }
-  function selectClientDate(iso) { selectedDate = iso; selectedTime = null; renderClient(); }
-  function selectTime(t) { selectedTime = t; renderClient(); }
-
-  function isBooked(date, time) {
-    return state.bookings.some(b => b.date === date && b.time === time);
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 600;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
-  function previewInspo(e) {
+  window.previewInspo = async function(e) {
     const file = e.target.files[0];
-    if (!file) { inspoBase64 = ''; return; }
-    const reader = new FileReader();
-    reader.onload = ev => {
-      inspoBase64 = ev.target.result;
-      const img = document.getElementById('inspoPreview');
-      img.src = inspoBase64;
-      img.style.display = 'block';
-    };
-    reader.readAsDataURL(file);
-  }
+    if (!file) { inspoBase64 = ''; document.getElementById('inspoPreview').style.display = 'none'; return; }
+    inspoBase64 = await compressImage(file);
+    const img = document.getElementById('inspoPreview');
+    img.src = inspoBase64;
+    img.style.display = 'block';
+  };
 
-  function submitBooking(e) {
+  window.submitBooking = async function(e) {
     e.preventDefault();
+    if (!isConfigured) {
+      alert("Prvo upiši svoje Firebase podatke u kod (firebaseConfig).");
+      return;
+    }
     if (!selectedTime) {
       alert('Molimo prvo odaberi slobodan termin (satnicu).');
       return;
     }
-    const service = SERVICES.find(s => s.id === selectedServiceId);
-    const name = document.getElementById('clientName').value.trim();
-    const contact = document.getElementById('clientContact').value.trim();
-    const note = document.getElementById('clientNote').value.trim();
 
-    state.bookings.push({
-      id: Date.now(),
-      date: selectedDate,
-      time: selectedTime,
-      serviceId: service.id,
-      serviceName: service.name,
-      durationMin: service.durationMin,
-      name,
-      contact,
-      note,
-      inspo: inspoBase64
-    });
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = "Čuvanje...";
 
-    saveState();
-    selectedTime = null;
-    inspoBase64 = '';
-    document.getElementById('bookingForm').reset();
-    document.getElementById('inspoPreview').style.display = 'none';
-    renderClient();
-    showAlert(`Hvala, ${name}! Tvoj termin za ${service.name} je uspješno zakazan.`);
-  }
+    try {
+      const service = SERVICES.find(s => s.id === selectedServiceId);
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+      const note = document.getElementById('clientNote').value.trim();
 
-  // ADMIN RENDER
+      await addDoc(bookingsColRef, {
+        date: selectedDate,
+        time: selectedTime,
+        serviceId: service.id,
+        serviceName: service.name,
+        price: service.price,
+        durationMin: service.durationMin,
+        name,
+        contact,
+        note,
+        inspo: inspoBase64,
+        createdAt: Date.now()
+      });
+
+      selectedTime = null;
+      inspoBase64 = '';
+      document.getElementById('bookingForm').reset();
+      document.getElementById('inspoPreview').style.display = 'none';
+      showAlert(`Hvala, ${name}! Tvoj termin za ${service.name} je uspješno zakazan.`);
+    } catch (err) {
+      console.error(err);
+      alert("Greška pri zakazivanju. Provjeri Firebase podešavanja.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Potvrdi termin";
+    }
+  };
+
   function renderAdmin() {
     const days = getNextDays(14);
     document.getElementById('adminDates').innerHTML = days.map(d => `
@@ -718,49 +713,51 @@
           <div>
             <strong>${b.name}</strong> — <span style="color:var(--primary-dark); font-weight:600;">${b.contact}</span><br>
             <span class="badge">${b.date} u ${b.time}</span>
-            <span class="badge badge-warn">${b.serviceName} • ${formatDuration(b.durationMin)}</span>
+            <span class="badge badge-warn">${b.serviceName} (${b.price || ''}) • ${formatDuration(b.durationMin)}</span>
           </div>
-          <button class="btn-small btn-danger" onclick="deleteBooking(${b.id})">Otkaži</button>
+          <button class="btn-small btn-danger" onclick="deleteBooking('${b.id}')">Otkaži</button>
         </div>
         ${b.note ? `<p style="font-size:13px; margin-top:6px;"><strong>Napomena:</strong> ${b.note}</p>` : ''}
         ${b.inspo ? `<img src="${b.inspo}" class="inspo-thumb" alt="Inspiracija" onclick="window.open('${b.inspo}','_blank')" />` : ''}
         <div class="duration-editor">
           <span style="font-size:12px; font-weight:600;">Promijeni trajanje:</span>
           <select id="dur-${b.id}">
-            ${[45,60,85,105,120,150,180,210].map(m => `<option value="${m}" ${b.durationMin===m?'selected':''}>${formatDuration(m)}</option>`).join('')}
+            ${[30,45,60,75,90,105,120,150,180].map(m => `<option value="${m}" ${b.durationMin===m?'selected':''}>${formatDuration(m)}</option>`).join('')}
           </select>
-          <button class="btn-small btn-success" onclick="updateDuration(${b.id})">Sačuvaj i obavijesti klijenta</button>
+          <button class="btn-small btn-success" onclick="updateDuration('${b.id}')">Sačuvaj i obavijesti klijenta</button>
         </div>
       </div>
     `).join('');
   }
 
-  function selectAdminDate(iso) { adminSelectedDate = iso; renderAdmin(); }
+  window.selectAdminDate = function(iso) { adminSelectedDate = iso; renderAdmin(); };
 
-  function toggleSlot(hour) {
-    if (!state.openSlots[adminSelectedDate]) state.openSlots[adminSelectedDate] = [];
-    const arr = state.openSlots[adminSelectedDate];
-    const idx = arr.indexOf(hour);
-    if (idx >= 0) arr.splice(idx, 1);
-    else arr.push(hour);
-    saveState();
-    renderAdmin();
-  }
+  window.toggleSlot = async function(hour) {
+    if (!isConfigured) {
+      alert("Prvo upiši svoje Firebase podatke u kod (firebaseConfig).");
+      return;
+    }
+    const updatedDays = { ...state.openSlots };
+    const current = [...(updatedDays[adminSelectedDate] || [])];
+    const idx = current.indexOf(hour);
+    if (idx >= 0) current.splice(idx, 1);
+    else current.push(hour);
+    updatedDays[adminSelectedDate] = current;
 
-  function deleteBooking(id) {
+    await setDoc(slotsDocRef, { days: updatedDays }, { merge: true });
+  };
+
+  window.deleteBooking = async function(id) {
     if (!confirm('Obrisati ovaj termin?')) return;
-    state.bookings = state.bookings.filter(b => b.id !== id);
-    saveState();
-    renderAdmin();
-  }
+    await deleteDoc(doc(db, "salon", "data", "bookings", id));
+  };
 
-  function updateDuration(id) {
+  window.updateDuration = async function(id) {
     const b = state.bookings.find(x => x.id === id);
     if (!b) return;
     const newMin = parseInt(document.getElementById(`dur-${id}`).value, 10);
-    b.durationMin = newMin;
-    saveState();
-    renderAdmin();
+
+    await updateDoc(doc(db, "salon", "data", "bookings", id), { durationMin: newMin });
 
     const msg = `Ćao ${b.name}! Samo kratka obavijest od nails.by.mince — zbog dizajna koji si poslala, tvoj termin ${b.date} u ${b.time} (${b.serviceName}) će trajati otprilike ${formatDuration(newMin)}. Vidimo se! 💕`;
     document.getElementById('notifyMessage').value = msg;
@@ -774,20 +771,19 @@
       wa.style.display = 'none';
     }
     document.getElementById('notifyModal').classList.remove('hidden');
-  }
+  };
 
-  function copyNotifyMsg() {
+  window.copyNotifyMsg = function() {
     const ta = document.getElementById('notifyMessage');
     ta.select();
     navigator.clipboard.writeText(ta.value);
     showAlert('Poruka kopirana! Možeš je odmah poslati klijentici.');
-  }
+  };
 
-  function closeNotifyModal() {
+  window.closeNotifyModal = function() {
     document.getElementById('notifyModal').classList.add('hidden');
-  }
+  };
 
-  // Init
   renderClient();
 </script>
 </body>
